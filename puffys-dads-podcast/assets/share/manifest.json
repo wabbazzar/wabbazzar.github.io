@@ -18,5 +18,10 @@
     "photo": "artwork/episode-04-karli-beckner.png",
     "photo_sha256": "16e9244e5f6795211014ba32938da8c21022f6162d5b4962ce9eebf2383c721c",
     "card_sha256": "c2ff38983087bf9916c697808d8014dc0512ba6cb3887f58ff9566239090225d"
+  },
+  "episode-05-jacob-surratt": {
+    "photo": "artwork/episode-05-jacob-surratt.png",
+    "photo_sha256": "c64d10005cebb2fdc17b0060f9179fe43b99bd6ef2198eddcda051896003941b",
+    "card_sha256": "5b73b19c8c449e7fc5a6a2e2ac8ae8e79b5f985a176ee4083da7d883873791de"
   }
 }

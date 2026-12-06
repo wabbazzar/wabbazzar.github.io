@@ -82,5 +82,24 @@
     "published": "Sat, 31 Oct 2026 14:30:00 +0000",
     "guid": "wabbazzar-mdt-episode-04-karli-beckner",
     "bytes": 81967917
+  },
+  {
+    "number": "05",
+    "slug": "jacob-surratt",
+    "anchor": "episode-05-jacob-surratt",
+    "guest": "Jacob Surratt",
+    "duration": "45:02",
+    "recorded": "August 9, 2026",
+    "audio": "audio/jacob-puffy-v1.mp3",
+    "photo": "artwork/episode-05-jacob-surratt.png",
+    "photo_center": [
+      0.5,
+      0.5
+    ],
+    "accent": "#b6d8f2",
+    "description": "Friends since middle school on the doghouse, how you do romance, working for the military industrial complex without holding it against him, and whether he and Michael are family planning.",
+    "quote": "You're going to log off for the last time one day and go do something else.",
+    "seconds": 2702,
+    "guid": "wabbazzar-mdt-episode-05-jacob-surratt"
   }
 ]
