@@ -1,6 +1,6 @@
 {
   "brand": "Puffy\u2019s Dad\u2019s Podcast",
-  "release": "2026-10-31",
+  "release": "2026-12-13",
   "episodes": [
     {
       "episode": "tatum",
@@ -123,6 +123,38 @@
         "break": [
           1295.51,
           1319.04
+        ]
+      }
+    },
+    {
+      "episode": "jacob_surratt",
+      "audio": "audio/jacob-puffy-v1.mp3",
+      "sha256": "6a36f4f0101d507ac33a426628a47adcc7c6f03c22ad972ae8356b87e99a8b72",
+      "duration_s": 2699.66,
+      "marks_s": {
+        "cold_open": [
+          0.1,
+          11.95
+        ],
+        "theme": [
+          12.0,
+          25.85
+        ],
+        "intro": [
+          26.71,
+          31.81
+        ],
+        "episode_intro": [
+          33.67,
+          53.69
+        ],
+        "episode": [
+          54.39,
+          2699.66
+        ],
+        "break": [
+          993.51,
+          1017.04
         ]
       }
     }
