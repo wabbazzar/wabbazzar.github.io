@@ -88,9 +88,9 @@
     "slug": "jacob-surratt",
     "anchor": "episode-05-jacob-surratt",
     "guest": "Jacob Surratt",
-    "duration": "45:02",
+    "duration": "44:58",
     "recorded": "August 9, 2026",
-    "audio": "audio/jacob-puffy-v1.mp3",
+    "audio": "audio/jacob-puffy-v2.mp3",
     "photo": "artwork/episode-05-jacob-surratt.png",
     "photo_center": [
       0.5,
@@ -99,9 +99,9 @@
     "accent": "#b6d8f2",
     "description": "Friends since middle school on the doghouse, how you do romance, working for the military industrial complex without holding it against him, and whether he and Michael are family planning.",
     "quote": "You're going to log off for the last time one day and go do something else.",
-    "seconds": 2702,
+    "seconds": 2698,
     "published": "Sun, 13 Dec 2026 20:44:08 +0000",
     "guid": "wabbazzar-mdt-episode-05-jacob-surratt",
-    "bytes": 43195053
+    "bytes": 43168557
   }
 ]

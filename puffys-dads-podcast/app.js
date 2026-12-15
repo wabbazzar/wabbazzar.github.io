@@ -3,7 +3,7 @@ const episodes=[
   {guest:'Camille Ritchie',src:'audio/camille-puffy-v1.mp3',anchor:'episode-02-camille-ritchie'},
   {guest:'Neel Shah',src:'audio/neel-puffy-v1.mp3',anchor:'episode-03-neel-shah'},
   {guest:'Karli Beckner',src:'audio/karli-puffy-v1.mp3',anchor:'episode-04-karli-beckner'},
-  {guest:'Jacob Surratt',src:'audio/jacob-puffy-v1.mp3',anchor:'episode-05-jacob-surratt'}
+  {guest:'Jacob Surratt',src:'audio/jacob-puffy-v2.mp3',anchor:'episode-05-jacob-surratt'}
 ];
 const audio=document.getElementById('audio');
 const dock=document.querySelector('.audio-dock');
