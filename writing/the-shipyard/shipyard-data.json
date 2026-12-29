@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updated": "2026-08-24",
-    "ticket": "citadel:docs/tickets/complete/add-reusable-eda-skill.md",
+    "updated": "2026-12-29",
+    "ticket": "citadel:docs/tickets/complete/skill-llm-eval.md",
     "repo": "https://github.com/wabbazzar/shipyard",
     "note": "The data behind this deck — the crews, the skills each inherits, and the decisions that shaped them. Generated from the skill files themselves, so it can't drift from the system it describes."
   },
@@ -182,6 +182,13 @@
           "detail": "Checks backing-value agreement, missing-data policy, leakage and collinearity handling, effect and uncertainty reporting, multiplicity, non-causal language, and honest unavailable states. UI-bearing analyses also require contrast, focus, scrolling, and responsive viewport proof."
         },
         {
+          "name": "llm-eval",
+          "disposition": "new · shared",
+          "source": "shipyard/skills/llm-eval — how to test a feature where a model writes the answer",
+          "summary": "Shows whether the app's model answers still hold up, and when nobody checked.",
+          "detail": "Cases come from real failures and are graded in code, with a second model only where code cannot decide. Each case runs several times, is compared with a stored baseline, and the whole run stays under a cost cap.\n\nThe eval ends in a result file that counts as a pass only when it is finished, recent and has every run of every case it lists. With [release] llm_eval_result set, the nightly runner reads that file itself. A missing, old, broken or failed result fails the run. A skip that a person agreed to is shown as a skip until its last day, never as a pass."
+        },
+        {
           "name": "shoulder-mode critic",
           "disposition": "new",
           "source": "agents/release/critic-role.md — the cold-context review rubric",
@@ -200,7 +207,7 @@
           "disposition": "kept",
           "source": "agents/release/role.md + runner.sh",
           "summary": "The deterministic floor.",
-          "detail": "Stays as the backstop and as suk's post-merge validator (D-4: shoulder mode runs beside it, not instead of it). The nightly LLM pass is repurposed from re-running already-green tests to critiquing what changed since its last run — the measured failure mode it replaces caught zero real regressions, every recorded failure environmental. Unchanged worktree dirt captured before the run is an actionable hygiene notice, not a failed verdict; new or changed dirt still fails. A runner-owned gate that times out records its name and effective budget. Both hook and daily runs retain a nonzero exit."
+          "detail": "Stays as the backstop and as suk's post-merge validator (D-4: shoulder mode runs beside it, not instead of it). The nightly LLM pass is repurposed from re-running already-green tests to critiquing what changed since its last run — the measured failure mode it replaces caught zero real regressions, every recorded failure environmental. Unchanged worktree dirt captured before the run is an actionable hygiene notice, not a failed verdict; new or changed dirt still fails. A runner-owned gate that times out records its name and effective budget. Both hook and daily runs retain a nonzero exit. Hosts can opt into CPU pressure reporting and limit selected Linux releases to a subset of their available CPUs."
         },
         {
           "name": "coverage-audit",
@@ -408,12 +415,16 @@
       {
         "claim": "A rename can't break a running fleet",
         "proof": "Legacy names keep resolving until each repo is deliberately re-baked — merging a rename is a no-op for running timers."
+      },
+      {
+        "claim": "A request can be read cold",
+        "proof": "With [explain] required, every proposal carries a plain-language explanation. A deterministic lint refuses code, crew names and undefined jargon, and a writer rewrites a refused one until it passes."
       }
     ],
     "open": []
   },
   "install": {
-    "intro": "A harness ships in layers — generic core at the bottom, operator taste at the top. Installing is writing the top layers; upgrading is pulling the bottom one.",
+    "intro": "A harness ships in layers — generic core at the bottom, operator taste at the top. Installing is writing the top layers; upgrading is pulling the bottom one. How much of it runs is one setting, a level from 0 to 5: from skills with no agents, to a crew whose pull requests may merge when their checks pass.",
     "layers": [
       {
         "n": 0,
@@ -449,7 +460,7 @@
         "n": 5,
         "name": "skills",
         "where": "<project>/.claude/skills/ (symlinks)",
-        "what": "polish-ticket, execute-ticket, coverage-audit — the same files agents load headless and humans invoke in-session."
+        "what": "The shared ticket, audit, design and analysis skills — the same files agents load headless and humans invoke in-session. A project's own skill of the same name is kept, never replaced."
       }
     ],
     "flow": "Install = recon first (coverage-audit reads the project's session history before anything is configured) → interview (theme, gates, service surface, conventions) → write layers 3–5 → bake units → verify timers fire. Uninstall = remove units + delete .agents/ — the repo keeps nothing it didn't choose."
@@ -599,6 +610,23 @@
         "kind": "shared"
       },
       {
+        "id": "bug-audit",
+        "label": "bug-audit",
+        "roles": [
+          "human"
+        ],
+        "kind": "shared"
+      },
+      {
+        "id": "llm-eval",
+        "label": "llm-eval",
+        "roles": [
+          "human",
+          "release"
+        ],
+        "kind": "shared"
+      },
+      {
         "id": "collectors",
         "label": "telemetry collectors",
         "roles": [
@@ -684,6 +712,10 @@
       }
     ],
     "edges": [
+      {
+        "from": "bug-audit",
+        "to": "bugfix"
+      },
       {
         "from": "bugfix",
         "to": "write-ticket"
@@ -887,6 +919,11 @@
       "def": "The operator's in-project console for an installed crew: `status`, `dashboard`, strictly read-only `inspect` over matching current-user manifests, `add-specialist <subsystem>`, `learn \"<lesson>\"`, and project-owned rules `memory`. Inspect renders stable schema-v1 JSON, does not certify fleet health, and keeps recommendations bounded by evidence and limitations; memory status exposes bounded digests/states/actions without ledger prose.",
       "example": "shipyard inspect → human fleet/attention/effectiveness/next-PR/coverage view. shipyard inspect --json → the same versioned evidence document.",
       "source": "skills/shipyard/shipyard.sh"
+    },
+    "bug-audit": {
+      "def": "Sweeps a project for bugs nobody has reported yet. It runs the probes the project keeps in .agents/bug-audit/, tries to disprove every hit, and files the ones that reproduce as tickets through /bugfix. It changes no code and starts no build. A probe that did not run is listed as not run, never as clean. The operator starts it; no crew job runs it.",
+      "example": "bug-audit → 2 confirmed (2 tickets), 3 dropped, 4 probes not run",
+      "source": "skills/bug-audit/SKILL.md"
     }
   },
   "decisions": {
